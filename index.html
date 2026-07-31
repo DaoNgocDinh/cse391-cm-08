@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusMart — Module & Storage (Buoi 8)</title>
+</head>
+
+<body>
+    <header class="cm-header">
+        <h1 data-testid="cm-brand">CampusMart</h1>
+        <nav class="cm-nav" data-testid="cm-nav" aria-label="Menu chinh">
+            <ul>
+                <li><a id="#products">Trang chủ</a></li>
+                <li><a id="#categories">Sản phẩm</a></li>
+                <li><a id="#subscribe">Đăng ký</a></li>
+                <li><a id="#about">Giới thiệu</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="cm-main" id="main-content">
+        <section id="categories">
+            <h2>Danh muc</h2>
+            <ul data-testid="cm-category-list">
+                <li>Ban phim</li>
+                <li>Chuot</li>
+                <li>Man hinh</li>
+            </ul>
+        </section>
+        <section class="cm-hero" id="hero">
+            <h2>Do choi cong nghe cho sinh vien</h2>
+            <a href="#products" class="cm-btn">Xem catalog</a>
+        </section>
+        <section id="stats" data-testid="cm-stats" aria-live="polite">
+        </section>
+        <section id="products">
+            <h2>Danh sach san pham</h2>
+            <label for="filter-cat">Loc theo danh muc</label>
+            <select id="filter-cat" data-testid="cm-filter-category">
+                <option value="all">Tat ca</option>
+                <option value="1">Ban phim</option>
+                <option value="2">Chuot</option>
+                <option value="3">Man hinh</option>
+            </select>
+            <p data-testid="cm-visible-count"></p>
+            <button type="button" id="sort-price">Gia tang dan</button>
+            <div class="cm-grid" data-testid="cm-product-table">
+            </div>
+        </section>
+
+        <div class="table-wrap">
+            <table class="cm-table">
+                <thead>
+                    <tr>
+                        <th>sku</th>
+                        <th>name</th>
+                        <th>Danh muc (chữ)</th>
+                        <th>price</th>
+                        <th>qty</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-testid="cm-product-row" data-sku="KB-01">
+                        <td>KB-01</td>
+                        <td>Keychron K2</td>
+                        <td>Ban phim</td>
+                        <td>1890000</td>
+                        <td>3</td>
+                    </tr>
+
+                    <tr data-testid="cm-product-row" data-sku="KB-02">
+                        <td>KB-02</td>
+                        <td>Akko 3087</td>
+                        <td>Ban phim</td>
+                        <td>1290000</td>
+                        <td>5</td>
+                    </tr>
+
+                    <tr data-testid="cm-product-row" data-sku="MS-01">
+                        <td>MS-01</td>
+                        <td>Logitech M331</td>
+                        <td>Chuot</td>
+                        <td>290000</td>
+                        <td>10</td>
+                    </tr>
+
+                    <tr data-testid="cm-product-row" data-sku="MS-02">
+                        <td>MS-02</td>
+                        <td>Razer Viper</td>
+                        <td>Chuot</td>
+                        <td>990000</td>
+                        <td>4</td>
+                    </tr>
+
+                    <tr data-testid="cm-product-row" data-sku="KB-03">
+                        <td>KB-03</td>
+                        <td>Leopold FC660M</td>
+                        <td>Ban phim</td>
+                        <td>2750000</td>
+                        <td>2</td>
+                    </tr>
+
+                    <tr data-testid="cm-product-row" data-sku="MS-03">
+                        <td>MS-03</td>
+                        <td>Xiaomi Silent</td>
+                        <td>Chuot</td>
+                        <td>250000</td>
+                        <td>8</td>
+                    </tr>
+
+                    <tr data-testid="cm-product-row" data-sku="MN-01">
+                        <td>MN-01</td>
+                        <td>Dell 24 inch</td>
+                        <td>Man hinh</td>
+                        <td>3200000</td>
+                        <td>2</td>
+                    </tr>
+
+                    <tr data-testid="cm-product-row" data-sku="MN-02">
+                        <td>MN-02</td>
+                        <td>LG UltraFine</td>
+                        <td>Man hinh</td>
+                        <td>8500000</td>
+                        <td>1</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="3">Tổng cộng:</th>
+                        <th>41380000</th>
+                        <th>35</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <section id="subscribe">
+            <form data-testid="cm-subscribe-form">
+                <legend>Dang ky nhan tin</legend>
+                <p>
+                    <label for="sub-name">Ho ten</label>
+                    <input type="text" id="sub-name" name="name" required minlength="2">
+                </p>
+                <p>
+                    <label for="sub-email">Email</label>
+                    <input type="email" id="sub-email" name="email" required>
+                </p>
+                <p>
+                    <label for="sub-category">Danh muc quan tam</label>
+                    <select id="sub-category" name="category_id" required>
+                        <option value="">--Chon danh muc--</option>
+                        <option value="1">Ban phim</option>
+                        <option value="2">Chuot</option>
+                        <option value="3">Man hinh</option>
+                    </select>
+                </p>
+                <p>
+                    <button type="submit">Dang ky</button>
+                </p>
+            </form>
+            <p id="form-msg" aria-live="polite"></p>
+            <ul data-testid="cm-subscriber-list"></ul>
+        </section>
+
+        <section id="about">
+            <h2>Gioi thieu</h2>
+
+            <p>
+                CampusMart la trang danh muc san pham phuc vu muc dich hoc tap.
+            </p>
+
+            <form action="#">
+                <p>
+                    <label for="contact-name">Ho ten</label><br>
+                    <input type="text" id="contact-name" name="contact-name">
+                </p>
+
+                <p>
+                    <label for="message">Noi dung</label><br>
+                    <textarea id="message" name="message" rows="4" required></textarea>
+                </p>
+
+                <p>
+                    <button type="submit">Gui</button>
+                </p>
+            </form>
+        </section>
+
+        <section id="add-product">
+            <h2>Them san pham</h2>
+            <form data-testid="cm-product-form">
+                <label>SKU <input name="sku" required></label>
+                <label>Ten <input name="name" required></label>
+                <label>Danh muc
+                    <select name="category_id" required>
+                        <option value="">-- Chon danh muc --</option>
+                        <option value="1">Ban phim</option>
+                        <option value="2">Chuot</option>
+                        <option value="3">Man hinh</option>
+                    </select>
+                </label>
+                <label>Gia <input name="price" type="number" required></label>
+                <label>So luong <input name="qty" type="number" value="0"></label>
+                <button type="submit">Them san pham</button>
+            </form>
+            <p id="product-form-msg" aria-live="polite"></p>
+        </section>
+
+        <section>
+            <h2>Dang nhap</h2>
+
+            <form data-testid="cm-login-form">
+                <p>
+                    <label for="username">Tai khoan</label>
+                    <input id="username" name="username" type="text" required>
+                </p>
+
+                <p>
+                    <label for="password">Mat khau</label>
+                    <input id="password" name="password" type="password" required>
+                </p>
+
+                <button type="submit">Dang nhap</button>
+            </form>
+
+            <p id="login-msg" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CampusMart</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+
+    <!-- CM_EXPECT product_count=8 create_sku=MN-03 count_after=9 inventory_after=50380000 modules=data.js,helpers.js,app.js -->
+</body>
+
+</html>
